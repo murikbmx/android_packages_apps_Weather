@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path android:pathData="M20,24L68,24A6,6 0 0,1 68,36L20,36A6,6 0 0,1 20,24ZM30,44L82,44A6,6 0 0,1 82,56L30,56A6,6 0 0,1 30,44ZM16,64L64,64A6,6 0 0,1 64,76L16,76A6,6 0 0,1 16,64Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="50" android:startY="20" android:endX="50" android:endY="80">
+                    <item android:offset="0" android:color="#ECEFF1" />
+                    <item android:offset="1" android:color="#B0BEC5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Weather</string>
+    <string name="widget_name">Weather</string>
+    <string name="widget_description">Current weather with a forecast on tap</string>
+    <string name="preview_city">Aktau</string>
+    <string name="preview_feels">Feels like -5°</string>
+    <string name="preview_wind">E 22 km/h</string>
+    <string name="settings_title">Weather settings</string>
+    <string name="loading">Loading weather…</string>
+    <string name="refresh">Refresh</string>
+    <string name="done">Done</string>
+    <string name="forecast">Forecast</string>
+    <string name="moon_phases">Moon phases</string>
+    <string name="feels_like">Feels like <xliff:g id="temp">%1$s</xliff:g></string>
+    <string name="attribution_metno">Data from the Norwegian Meteorological Institute</string>
+    <string name="attribution_openmeteo">Weather data by Open-Meteo.com</string>
+
+    <string name="error_no_location">Location unknown. Allow location access or pick a city in the settings.</string>
+    <string name="error_no_city">Pick a city in the settings</string>
+    <string name="error_update">Couldn\'t update the weather</string>
+
+    <string name="unit_kmh"><xliff:g id="v">%1$d</xliff:g> km/h</string>
+    <string name="unit_ms"><xliff:g id="v">%1$d</xliff:g> m/s</string>
+    <string name="unit_mph"><xliff:g id="v">%1$d</xliff:g> mph</string>
+    <string name="unit_mm"><xliff:g id="v">%1$s</xliff:g> mm</string>
+    <string name="unit_km"><xliff:g id="v">%1$s</xliff:g> km</string>
+
+    <string-array name="wind_directions">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item>
+        <item>S</item><item>SW</item><item>W</item><item>NW</item>
+    </string-array>
+    <string-array name="moon_phases">
+        <item>New moon</item><item>Waxing crescent</item><item>First quarter</item>
+        <item>Waxing gibbous</item><item>Full moon</item><item>Waning gibbous</item>
+        <item>Last quarter</item><item>Waning crescent</item>
+    </string-array>
+
+    <string name="cond_clearsky">Clear</string>
+    <string name="cond_fair">Fair</string>
+    <string name="cond_partlycloudy">Partly cloudy</string>
+    <string name="cond_cloudy">Cloudy</string>
+    <string name="cond_fog">Fog</string>
+    <string name="cond_lightrain">Light rain</string>
+    <string name="cond_rain">Rain</string>
+    <string name="cond_heavyrain">Heavy rain</string>
+    <string name="cond_lightrainshowers">Light rain showers</string>
+    <string name="cond_rainshowers">Rain showers</string>
+    <string name="cond_heavyrainshowers">Heavy rain showers</string>
+    <string name="cond_lightsleet">Light sleet</string>
+    <string name="cond_sleet">Sleet</string>
+    <string name="cond_heavysleet">Heavy sleet</string>
+    <string name="cond_lightsleetshowers">Light sleet showers</string>
+    <string name="cond_sleetshowers">Sleet showers</string>
+    <string name="cond_heavysleetshowers">Heavy sleet showers</string>
+    <string name="cond_lightsnow">Light snow</string>
+    <string name="cond_snow">Snow</string>
+    <string name="cond_heavysnow">Heavy snow</string>
+    <string name="cond_lightsnowshowers">Light snow showers</string>
+    <string name="cond_snowshowers">Snow showers</string>
+    <string name="cond_heavysnowshowers">Heavy snow showers</string>
+    <string name="cond_lightrainandthunder">Light rain and thunder</string>
+    <string name="cond_rainandthunder">Rain and thunder</string>
+    <string name="cond_heavyrainandthunder">Heavy rain and thunder</string>
+    <string name="cond_lightrainshowersandthunder">Showers and thunder</string>
+    <string name="cond_rainshowersandthunder">Showers and thunder</string>
+    <string name="cond_heavyrainshowersandthunder">Heavy showers and thunder</string>
+    <string name="cond_lightsleetandthunder">Sleet and thunder</string>
+    <string name="cond_sleetandthunder">Sleet and thunder</string>
+    <string name="cond_heavysleetandthunder">Heavy sleet and thunder</string>
+    <string name="cond_lightssleetshowersandthunder">Sleet showers and thunder</string>
+    <string name="cond_sleetshowersandthunder">Sleet showers and thunder</string>
+    <string name="cond_heavysleetshowersandthunder">Heavy sleet showers and thunder</string>
+    <string name="cond_lightsnowandthunder">Snow and thunder</string>
+    <string name="cond_snowandthunder">Snow and thunder</string>
+    <string name="cond_heavysnowandthunder">Heavy snow and thunder</string>
+    <string name="cond_lightssnowshowersandthunder">Snow showers and thunder</string>
+    <string name="cond_snowshowersandthunder">Snow showers and thunder</string>
+    <string name="cond_heavysnowshowersandthunder">Heavy snow showers and thunder</string>
+
+    <string name="attribution_weatherapi">Powered by WeatherAPI.com</string>
+    <string name="attribution_owm">Weather data by OpenWeatherMap</string>
+    <string name="error_no_key">Enter the API key for the chosen weather source in the settings</string>
+    <string name="pref_key_weatherapi">WeatherAPI.com key</string>
+    <string name="pref_key_weatherapi_message">Your key from weatherapi.com (account page). It stays on this device.</string>
+    <string name="pref_key_owm">OpenWeatherMap key</string>
+    <string name="pref_key_owm_message">Your key from openweathermap.org (API keys). It stays on this device.</string>
+    <string name="key_set">Key set</string>
+    <string name="key_not_set">Not set</string>
+    <string name="cat_lockscreen">Lock screen</string>
+    <string name="pref_lockscreen">Weather on the lock screen</string>
+    <string name="pref_lockscreen_summary">Next to the clock; tap it for the forecast</string>
+    <string name="pref_lockscreen_city">Show the city</string>
+    <string name="cat_general">General</string>
+    <string name="cat_display">Display</string>
+    <string name="cat_appearance">Appearance</string>
+    <string name="pref_provider">Weather source</string>
+    <string name="pref_location">Location</string>
+    <string name="pref_city">City</string>
+    <string name="city_not_set">Not set</string>
+    <string name="city_search_title">Choose a city</string>
+    <string name="city_search_hint">City name</string>
+    <string name="searching">Searching…</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="pref_interval">Update interval</string>
+    <string name="pref_wifi_only">Update over Wi‑Fi only</string>
+    <string name="pref_metric">Metric units</string>
+    <string name="pref_wind_unit">Wind speed</string>
+    <string name="pref_feels_like">Feels-like temperature</string>
+    <string name="pref_feels_like_summary">How cold or warm it feels with the wind and humidity</string>
+    <string name="pref_temp_symbol">Show the temperature unit</string>
+    <string name="pref_show_location">Show the location</string>
+    <string name="pref_show_time">Show the update time</string>
+    <string name="pref_show_time_summary">After the data source line</string>
+    <string name="pref_minmax">Show min/max temperature</string>
+    <string name="pref_swap_minmax">Swap min and max</string>
+    <string name="pref_day_night">Day and night icons</string>
+    <string name="pref_day_night_summary">Show the moon instead of the sun at night</string>
+    <string name="pref_shadow">Icon shadow</string>
+    <string name="pref_shadow_summary">Add a soft shadow to the weather icons</string>
+    <string name="pref_moon">Moon phases</string>
+    <string name="pref_font_size">Font size</string>
+    <string name="pref_dynamic_colors">Dynamic colors</string>
+    <string name="pref_dynamic_colors_summary">Colors follow the wallpaper</string>
+    <string name="pref_text_color">Text color</string>
+    <string name="pref_background">Widget background</string>
+
+    <string-array name="provider_entries">
+        <item>MET Norway</item>
+        <item>Open-Meteo</item>
+        <item>WeatherAPI.com (own key)</item>
+        <item>OpenWeatherMap (own key)</item>
+    </string-array>
+    <string-array name="location_entries">
+        <item>Device location</item>
+        <item>Chosen city</item>
+    </string-array>
+    <string-array name="interval_entries">
+        <item>30 minutes</item><item>1 hour</item><item>2 hours</item>
+        <item>3 hours</item><item>6 hours</item>
+    </string-array>
+    <string-array name="wind_unit_entries">
+        <item>km/h</item><item>m/s</item><item>mph</item>
+    </string-array>
+    <string-array name="text_color_entries">
+        <item>White</item><item>Light gray</item><item>Black</item>
+    </string-array>
+    <string-array name="bg_opacity_entries">
+        <item>Transparent</item><item>25%</item><item>50%</item><item>75%</item>
+    </string-array>
+</resources>

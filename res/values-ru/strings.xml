@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Погода</string>
+    <string name="widget_name">Погода</string>
+    <string name="widget_description">Текущая погода, по нажатию — прогноз</string>
+    <string name="preview_city">Актау</string>
+    <string name="preview_feels">Ощущаем. -5°</string>
+    <string name="preview_wind">В 22 км/ч</string>
+    <string name="settings_title">Настройки погоды</string>
+    <string name="loading">Загрузка погоды…</string>
+    <string name="refresh">Обновить</string>
+    <string name="done">Готово</string>
+    <string name="forecast">Прогноз</string>
+    <string name="moon_phases">Фазы луны</string>
+    <string name="feels_like">Ощущаем. <xliff:g id="temp">%1$s</xliff:g></string>
+    <string name="attribution_metno">Данные предоставлены Норвежским метеорологическим институтом</string>
+    <string name="attribution_openmeteo">Данные о погоде: Open-Meteo.com</string>
+
+    <string name="error_no_location">Местоположение неизвестно. Разрешите доступ к геоданным или выберите город в настройках.</string>
+    <string name="error_no_city">Выберите город в настройках</string>
+    <string name="error_update">Не удалось обновить погоду</string>
+
+    <string name="unit_kmh"><xliff:g id="v">%1$d</xliff:g> км/ч</string>
+    <string name="unit_ms"><xliff:g id="v">%1$d</xliff:g> м/с</string>
+    <string name="unit_mph"><xliff:g id="v">%1$d</xliff:g> миль/ч</string>
+    <string name="unit_mm"><xliff:g id="v">%1$s</xliff:g> мм</string>
+    <string name="unit_km"><xliff:g id="v">%1$s</xliff:g> км</string>
+
+    <string-array name="wind_directions">
+        <item>С</item><item>СВ</item><item>В</item><item>ЮВ</item>
+        <item>Ю</item><item>ЮЗ</item><item>З</item><item>СЗ</item>
+    </string-array>
+    <string-array name="moon_phases">
+        <item>Новолуние</item><item>Молодая луна</item><item>Первая четверть</item>
+        <item>Растущая луна</item><item>Полнолуние</item><item>Убывающая луна</item>
+        <item>Последняя четверть</item><item>Старая луна</item>
+    </string-array>
+
+    <string name="cond_clearsky">Ясно</string>
+    <string name="cond_fair">Малооблачно</string>
+    <string name="cond_partlycloudy">Переменная облачность</string>
+    <string name="cond_cloudy">Пасмурно</string>
+    <string name="cond_fog">Туман</string>
+    <string name="cond_lightrain">Небольшой дождь</string>
+    <string name="cond_rain">Дождь</string>
+    <string name="cond_heavyrain">Сильный дождь</string>
+    <string name="cond_lightrainshowers">Небольшой ливень</string>
+    <string name="cond_rainshowers">Ливень</string>
+    <string name="cond_heavyrainshowers">Сильный ливень</string>
+    <string name="cond_lightsleet">Небольшой мокрый снег</string>
+    <string name="cond_sleet">Мокрый снег</string>
+    <string name="cond_heavysleet">Сильный мокрый снег</string>
+    <string name="cond_lightsleetshowers">Мокрый снег</string>
+    <string name="cond_sleetshowers">Мокрый снег</string>
+    <string name="cond_heavysleetshowers">Сильный мокрый снег</string>
+    <string name="cond_lightsnow">Небольшой снег</string>
+    <string name="cond_snow">Снег</string>
+    <string name="cond_heavysnow">Сильный снег</string>
+    <string name="cond_lightsnowshowers">Небольшой снегопад</string>
+    <string name="cond_snowshowers">Снегопад</string>
+    <string name="cond_heavysnowshowers">Сильный снегопад</string>
+    <string name="cond_lightrainandthunder">Дождь с грозой</string>
+    <string name="cond_rainandthunder">Дождь с грозой</string>
+    <string name="cond_heavyrainandthunder">Сильный дождь с грозой</string>
+    <string name="cond_lightrainshowersandthunder">Ливень с грозой</string>
+    <string name="cond_rainshowersandthunder">Ливень с грозой</string>
+    <string name="cond_heavyrainshowersandthunder">Сильный ливень с грозой</string>
+    <string name="cond_lightsleetandthunder">Мокрый снег с грозой</string>
+    <string name="cond_sleetandthunder">Мокрый снег с грозой</string>
+    <string name="cond_heavysleetandthunder">Мокрый снег с грозой</string>
+    <string name="cond_lightssleetshowersandthunder">Мокрый снег с грозой</string>
+    <string name="cond_sleetshowersandthunder">Мокрый снег с грозой</string>
+    <string name="cond_heavysleetshowersandthunder">Мокрый снег с грозой</string>
+    <string name="cond_lightsnowandthunder">Снег с грозой</string>
+    <string name="cond_snowandthunder">Снег с грозой</string>
+    <string name="cond_heavysnowandthunder">Сильный снег с грозой</string>
+    <string name="cond_lightssnowshowersandthunder">Снегопад с грозой</string>
+    <string name="cond_snowshowersandthunder">Снегопад с грозой</string>
+    <string name="cond_heavysnowshowersandthunder">Сильный снегопад с грозой</string>
+
+    <string name="attribution_weatherapi">Данные: WeatherAPI.com</string>
+    <string name="attribution_owm">Данные: OpenWeatherMap</string>
+    <string name="error_no_key">Введите в настройках API-ключ для выбранного сервера погоды</string>
+    <string name="pref_key_weatherapi">Ключ WeatherAPI.com</string>
+    <string name="pref_key_weatherapi_message">Ваш ключ со страницы аккаунта на weatherapi.com. Хранится только на этом устройстве.</string>
+    <string name="pref_key_owm">Ключ OpenWeatherMap</string>
+    <string name="pref_key_owm_message">Ваш ключ с openweathermap.org (раздел API keys). Хранится только на этом устройстве.</string>
+    <string name="key_set">Ключ введён</string>
+    <string name="key_not_set">Не введён</string>
+    <string name="cat_lockscreen">Экран блокировки</string>
+    <string name="pref_lockscreen">Погода на экране блокировки</string>
+    <string name="pref_lockscreen_summary">Рядом с часами; нажатие открывает прогноз</string>
+    <string name="pref_lockscreen_city">Показывать город</string>
+    <string name="cat_general">Основные</string>
+    <string name="cat_display">Отображение</string>
+    <string name="cat_appearance">Внешний вид</string>
+    <string name="pref_provider">Сервер погоды</string>
+    <string name="pref_location">Местоположение</string>
+    <string name="pref_city">Город</string>
+    <string name="city_not_set">Не выбран</string>
+    <string name="city_search_title">Выбор города</string>
+    <string name="city_search_hint">Название города</string>
+    <string name="searching">Поиск…</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="pref_interval">Частота обновления</string>
+    <string name="pref_wifi_only">Обновлять только через Wi‑Fi</string>
+    <string name="pref_metric">Метрическая система</string>
+    <string name="pref_wind_unit">Скорость ветра</string>
+    <string name="pref_feels_like">Ощущаемая температура</string>
+    <string name="pref_feels_like_summary">Как холодно или тепло с учётом ветра и влажности</string>
+    <string name="pref_temp_symbol">Показывать символ температуры</string>
+    <string name="pref_show_location">Показывать местоположение</string>
+    <string name="pref_show_time">Показывать время обновления</string>
+    <string name="pref_show_time_summary">После строки об источнике данных</string>
+    <string name="pref_minmax">Показать мин./макс. темп.</string>
+    <string name="pref_swap_minmax">Поменять мин./макс. местами</string>
+    <string name="pref_day_night">Учитывать время суток</string>
+    <string name="pref_day_night_summary">Значки погодных условий будут соответствовать времени суток</string>
+    <string name="pref_shadow">С тенью</string>
+    <string name="pref_shadow_summary">К значкам погодных условий добавляется тень</string>
+    <string name="pref_moon">Показывать данные о фазах луны</string>
+    <string name="pref_font_size">Размер шрифта</string>
+    <string name="pref_dynamic_colors">Использовать динамические цвета</string>
+    <string name="pref_dynamic_colors_summary">Цвета будут изменяться в зависимости от обоев</string>
+    <string name="pref_text_color">Цвет текста</string>
+    <string name="pref_background">Фон виджета</string>
+
+    <string-array name="provider_entries">
+        <item>MET Norway</item>
+        <item>Open-Meteo</item>
+        <item>WeatherAPI.com (свой ключ)</item>
+        <item>OpenWeatherMap (свой ключ)</item>
+    </string-array>
+    <string-array name="location_entries">
+        <item>Местоположение устройства</item>
+        <item>Выбранный город</item>
+    </string-array>
+    <string-array name="interval_entries">
+        <item>30 минут</item><item>1 час</item><item>2 часа</item>
+        <item>3 часа</item><item>6 часов</item>
+    </string-array>
+    <string-array name="wind_unit_entries">
+        <item>км/ч</item><item>м/с</item><item>миль/ч</item>
+    </string-array>
+    <string-array name="text_color_entries">
+        <item>Белый</item><item>Светло-серый</item><item>Чёрный</item>
+    </string-array>
+    <string-array name="bg_opacity_entries">
+        <item>Прозрачный</item><item>25%</item><item>50%</item><item>75%</item>
+    </string-array>
+</resources>

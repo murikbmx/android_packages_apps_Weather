@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/cat_general">
+        <ListPreference
+            android:key="provider"
+            android:title="@string/pref_provider"
+            android:entries="@array/provider_entries"
+            android:entryValues="@array/provider_values"
+            android:defaultValue="metno"
+            android:summary="%s" />
+        <EditTextPreference
+            android:key="api_key_weatherapi"
+            android:title="@string/pref_key_weatherapi"
+            android:dialogMessage="@string/pref_key_weatherapi_message"
+            android:inputType="textVisiblePassword"
+            android:singleLine="true" />
+        <EditTextPreference
+            android:key="api_key_owm"
+            android:title="@string/pref_key_owm"
+            android:dialogMessage="@string/pref_key_owm_message"
+            android:inputType="textVisiblePassword"
+            android:singleLine="true" />
+        <ListPreference
+            android:key="location_mode"
+            android:title="@string/pref_location"
+            android:entries="@array/location_entries"
+            android:entryValues="@array/location_values"
+            android:defaultValue="gps"
+            android:summary="%s" />
+        <Preference
+            android:key="city_pick"
+            android:title="@string/pref_city" />
+        <ListPreference
+            android:key="update_interval"
+            android:title="@string/pref_interval"
+            android:entries="@array/interval_entries"
+            android:entryValues="@array/interval_values"
+            android:defaultValue="120"
+            android:summary="%s" />
+        <SwitchPreference
+            android:key="wifi_only"
+            android:title="@string/pref_wifi_only"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_display">
+        <SwitchPreference
+            android:key="metric"
+            android:title="@string/pref_metric"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="wind_unit"
+            android:title="@string/pref_wind_unit"
+            android:entries="@array/wind_unit_entries"
+            android:entryValues="@array/wind_unit_values"
+            android:defaultValue="kmh"
+            android:summary="%s" />
+        <SwitchPreference
+            android:key="show_feels_like"
+            android:title="@string/pref_feels_like"
+            android:summary="@string/pref_feels_like_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="show_temp_symbol"
+            android:title="@string/pref_temp_symbol"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="show_location"
+            android:title="@string/pref_show_location"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="show_time"
+            android:title="@string/pref_show_time"
+            android:summary="@string/pref_show_time_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="show_minmax"
+            android:title="@string/pref_minmax"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="swap_minmax"
+            android:title="@string/pref_swap_minmax"
+            android:dependency="show_minmax"
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="day_night_icons"
+            android:title="@string/pref_day_night"
+            android:summary="@string/pref_day_night_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="icon_shadow"
+            android:title="@string/pref_shadow"
+            android:summary="@string/pref_shadow_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="show_moon"
+            android:title="@string/pref_moon"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="font_scale_list"
+            android:title="@string/pref_font_size"
+            android:entries="@array/font_scale_entries"
+            android:entryValues="@array/font_scale_values"
+            android:defaultValue="100"
+            android:summary="%s" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_lockscreen">
+        <SwitchPreference
+            android:key="lockscreen_weather"
+            android:title="@string/pref_lockscreen"
+            android:summary="@string/pref_lockscreen_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="lockscreen_city"
+            android:title="@string/pref_lockscreen_city"
+            android:dependency="lockscreen_weather"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_appearance">
+        <SwitchPreference
+            android:key="dynamic_colors"
+            android:title="@string/pref_dynamic_colors"
+            android:summary="@string/pref_dynamic_colors_summary"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="text_color_list"
+            android:title="@string/pref_text_color"
+            android:entries="@array/text_color_entries"
+            android:entryValues="@array/text_color_values"
+            android:defaultValue="FFFFFFFF"
+            android:summary="%s" />
+        <ListPreference
+            android:key="bg_opacity_list"
+            android:title="@string/pref_background"
+            android:entries="@array/bg_opacity_entries"
+            android:entryValues="@array/bg_opacity_values"
+            android:defaultValue="0"
+            android:summary="%s" />
+    </PreferenceCategory>
+</PreferenceScreen>

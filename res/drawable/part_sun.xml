@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path android:pathData="M80.62,45.15L95.00,50.00L80.62,54.85ZM78.94,61.11L88.97,72.50L74.09,69.51ZM69.51,74.09L72.50,88.97L61.11,78.94ZM54.85,80.62L50.00,95.00L45.15,80.62ZM38.89,78.94L27.50,88.97L30.49,74.09ZM25.91,69.51L11.03,72.50L21.06,61.11ZM19.38,54.85L5.00,50.00L19.38,45.15ZM21.06,38.89L11.03,27.50L25.91,30.49ZM30.49,25.91L27.50,11.03L38.89,21.06ZM45.15,19.38L50.00,5.00L54.85,19.38ZM61.11,21.06L72.50,11.03L69.51,25.91ZM74.09,30.49L88.97,27.50L78.94,38.89Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial"
+                android:centerX="50" android:centerY="50" android:gradientRadius="46">
+                    <item android:offset="0.6" android:color="#FFC107" />
+                    <item android:offset="1" android:color="#FF8F00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M22.00,50.00a28.00,28.00 0 1,0 56.00,0a28.00,28.00 0 1,0 -56.00,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial"
+                android:centerX="42" android:centerY="40" android:gradientRadius="34">
+                    <item android:offset="0" android:color="#FFF59D" />
+                    <item android:offset="0.55" android:color="#FFCA28" />
+                    <item android:offset="1" android:color="#FB8C00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

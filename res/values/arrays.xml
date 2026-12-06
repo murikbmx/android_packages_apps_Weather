@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="provider_values" translatable="false">
+        <item>metno</item><item>openmeteo</item><item>weatherapi</item><item>owm</item>
+    </string-array>
+    <string-array name="location_values" translatable="false">
+        <item>gps</item><item>manual</item>
+    </string-array>
+    <string-array name="interval_values" translatable="false">
+        <item>30</item><item>60</item><item>120</item><item>180</item><item>360</item>
+    </string-array>
+    <string-array name="wind_unit_values" translatable="false">
+        <item>kmh</item><item>ms</item><item>mph</item>
+    </string-array>
+    <string-array name="font_scale_entries" translatable="false">
+        <item>80%</item><item>90%</item><item>100%</item><item>110%</item><item>120%</item>
+    </string-array>
+    <string-array name="font_scale_values" translatable="false">
+        <item>80</item><item>90</item><item>100</item><item>110</item><item>120</item>
+    </string-array>
+    <string-array name="text_color_values" translatable="false">
+        <item>FFFFFFFF</item><item>FFDDDDDD</item><item>FF202020</item>
+    </string-array>
+    <string-array name="bg_opacity_values" translatable="false">
+        <item>0</item><item>25</item><item>50</item><item>75</item>
+    </string-array>
+</resources>
