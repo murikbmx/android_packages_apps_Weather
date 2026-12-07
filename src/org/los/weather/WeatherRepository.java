@@ -32,8 +32,13 @@ import java.util.concurrent.Executors;
 public final class WeatherRepository {
     private static final String TAG = "Weather";
     static final String ACTION_UPDATED = "org.los.weather.UPDATED";
-    private static final int JOB_PERIODIC = 1;
-    private static final int JOB_NOW = 2;
+    static final int JOB_PERIODIC = 1;
+    static final int JOB_NOW = 2;
+    /** every 30 minutes for the rain notification: only the 15 minute precipitation */
+    static final int JOB_NOWCAST = 3;
+    private static final long NOWCAST_MS = 30 * 60000L;
+    /** at most one update on unlock or open per this */
+    private static final long STALE_RETRY_MS = 15 * 60000L;
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
 
     private WeatherRepository() {}
@@ -43,21 +48,42 @@ public final class WeatherRepository {
     }
 
     public static WeatherData load(Context c) {
-        File f = cacheFile(c);
+        return read(cacheFile(c));
+    }
+
+    private static File cityFile(Context c, String key) {
+        return new File(c.getFilesDir(), "city_" + key + ".json");
+    }
+
+    /** The cached weather of an added city (see Places), or null. */
+    public static WeatherData loadCity(Context c, String key) {
+        return read(cityFile(c, key));
+    }
+
+    static void deleteCity(Context c, String key) {
+        cityFile(c, key).delete();
+    }
+
+    private static WeatherData read(File f) {
         if (!f.exists()) return null;
         try {
             return WeatherData.fromJson(new JSONObject(
                     new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)));
         } catch (IOException | JSONException e) {
-            Log.w(TAG, "bad cache", e);
+            Log.w(TAG, "bad cache " + f.getName(), e);
             return null;
         }
     }
 
     private static void save(Context c, WeatherData w) throws IOException, JSONException {
-        File tmp = new File(c.getFilesDir(), "weather.json.tmp");
+        write(c, cacheFile(c), w);
+    }
+
+    private static synchronized void write(Context c, File f, WeatherData w)
+            throws IOException, JSONException {
+        File tmp = new File(c.getFilesDir(), f.getName() + ".tmp");
         Files.write(tmp.toPath(), w.toJson().toString().getBytes(StandardCharsets.UTF_8));
-        if (!tmp.renameTo(cacheFile(c))) throw new IOException("rename failed");
+        if (!tmp.renameTo(f)) throw new IOException("rename failed");
     }
 
     /** Last error shown in the forecast when there is no data yet. */
@@ -67,6 +93,14 @@ public final class WeatherRepository {
 
     /** Blocking update; returns true on success. */
     static synchronized boolean update(Context c) {
+        Prefs.get(c).edit().putLong("last_attempt", System.currentTimeMillis()).apply();
+        boolean ok = updateMain(c);
+        updateCities(c);
+        if (ok) notifyChanged(c);
+        return ok;
+    }
+
+    private static boolean updateMain(Context c) {
         WeatherData previous = load(c);
         Locator.Place place = Locator.locate(c, previous);
         if (place == null) {
@@ -75,24 +109,92 @@ public final class WeatherRepository {
             return false;
         }
         try {
-            WeatherData w = fetch(c, place.lat, place.lon);
+            WeatherData w = fetchWithFallback(c, place.lat, place.lon);
             if (w == null) {
                 setError(c, c.getString(R.string.error_no_key));
+                notifyChanged(c);
                 return false;
             }
             w.city = place.name == null ? "" : place.name;
             addSunMoon(w);
+            Extras.add(c, w, true);
             save(c, w);
             setError(c, null);
-            Log.i(TAG, "updated " + w.provider + " " + w.city + " " + w.temp);
+            Log.i(TAG, "updated " + w.provider + (w.fallback ? " (fallback) " : " ") + w.city
+                    + " " + w.temp + " alerts " + w.alerts.size());
             return true;
         } catch (IOException | JSONException | RuntimeException e) {
             Log.w(TAG, "update failed", e);
             setError(c, c.getString(R.string.error_update));
-            return false;
-        } finally {
             notifyChanged(c);
+            return false;
         }
+    }
+
+    /** The added cities; one failing doesn't stop the others. */
+    private static void updateCities(Context c) {
+        for (Places.City city : Places.list(c)) {
+            try {
+                WeatherData w = fetchWithFallback(c, city.lat, city.lon);
+                if (w == null) continue;
+                w.city = city.name;
+                addSunMoon(w);
+                Extras.add(c, w, true);
+                write(c, cityFile(c, city.key()), w);
+            } catch (IOException | JSONException | RuntimeException e) {
+                Log.w(TAG, "city update failed: " + city.name, e);
+            }
+        }
+    }
+
+    /** The chosen source; Open-Meteo when it fails (and the fallback is on). */
+    private static WeatherData fetchWithFallback(Context c, double lat, double lon)
+            throws IOException {
+        try {
+            return fetch(c, lat, lon);
+        } catch (IOException | RuntimeException e) {
+            if (!Prefs.fallback(c) || OpenMeteoProvider.ID.equals(Prefs.provider(c))) throw e;
+            Log.w(TAG, "source failed, using Open-Meteo", e);
+            WeatherData w = OpenMeteoProvider.fetch(lat, lon);
+            w.fallback = true;
+            return w;
+        }
+    }
+
+    /** Only the 15 minute precipitation of the main location (rain notification job). */
+    static synchronized boolean updateNowcast(Context c) {
+        WeatherData w = load(c);
+        if (w == null || !Extras.minutely(w)) return false;
+        try {
+            save(c, w);
+        } catch (IOException | JSONException e) {
+            return false;
+        }
+        Notifier.update(c, w);
+        return true;
+    }
+
+    /**
+     * Something showed the weather (lock screen, forecast): update if it is older than the
+     * update interval, at most every 15 minutes.
+     */
+    static void updateIfStale(Context c) {
+        WeatherData w = load(c);
+        long now = System.currentTimeMillis();
+        long interval = Prefs.intervalMinutes(c) * 60000L;
+        if (w != null && now - w.updated < interval) return;
+        if (now - Prefs.get(c).getLong("last_attempt", 0) < STALE_RETRY_MS) return;
+        android.net.ConnectivityManager cm = c.getSystemService(android.net.ConnectivityManager.class);
+        android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+        if (nc == null || !nc.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
+            return;
+        }
+        if (Prefs.wifiOnly(c)
+                && !nc.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
+            return;
+        }
+        Prefs.get(c).edit().putLong("last_attempt", now).apply();
+        updateAsync(c);
     }
 
     /** null when the chosen source needs an API key that isn't set. */
@@ -130,6 +232,7 @@ public final class WeatherRepository {
 
     static void notifyChanged(Context c) {
         WeatherWidgetProvider.updateAll(c);
+        Notifier.update(c, load(c));
         WeatherProvider.notifyChanged(c);
         c.sendBroadcast(new Intent(ACTION_UPDATED).setPackage(c.getPackageName()));
     }
@@ -188,6 +291,15 @@ public final class WeatherRepository {
             js.schedule(new JobInfo.Builder(JOB_NOW, svc)
                     .setRequiredNetworkType(network)
                     .build());
+        }
+        if (Prefs.notifyRain(c)) {
+            js.schedule(new JobInfo.Builder(JOB_NOWCAST, svc)
+                    .setPeriodic(NOWCAST_MS, 10 * 60000L)
+                    .setRequiredNetworkType(network)
+                    .setPersisted(true)
+                    .build());
+        } else {
+            js.cancel(JOB_NOWCAST);
         }
     }
 

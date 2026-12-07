@@ -5,20 +5,18 @@
 
 package org.los.weather;
 
-import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 
 public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        int[] ids = AppWidgetManager.getInstance(context).getAppWidgetIds(
-                new ComponentName(context, WeatherWidgetProvider.class));
-        if (ids.length > 0) {
+        // the lock screen and the notifications need the updates too, not only widgets:
+        // schedule whenever the weather was ever shown (there is a cache)
+        if (WeatherRepository.load(context) != null || WeatherWidgetProvider.hasWidgets(context)) {
             WeatherRepository.schedule(context);
-            WeatherWidgetProvider.updateAll(context);
+            WeatherRepository.notifyChanged(context);
         }
     }
 }

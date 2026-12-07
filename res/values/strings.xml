@@ -149,7 +149,76 @@
     <string-array name="text_color_entries">
         <item>White</item><item>Light gray</item><item>Black</item>
     </string-array>
-    <string-array name="bg_opacity_entries">
-        <item>Transparent</item><item>25%</item><item>50%</item><item>75%</item>
+    <string name="unit_hpa"><xliff:g id="v">%1$d</xliff:g> hPa</string>
+    <string name="unit_mmhg"><xliff:g id="v">%1$d</xliff:g> mmHg</string>
+    <string name="unit_inhg"><xliff:g id="v">%1$s</xliff:g> inHg</string>
+    <string name="unit_m"><xliff:g id="v">%1$d</xliff:g> m</string>
+    <string name="unit_mi"><xliff:g id="v">%1$s</xliff:g> mi</string>
+    <string name="warn_hail">Thunderstorm with hail</string>
+    <string name="warn_thunder">Thunderstorm</string>
+    <string name="warn_freezing_rain">Freezing rain</string>
+    <string name="warn_downpour">Downpour</string>
+    <string name="warn_storm">Storm</string>
+    <string name="warn_wind">Strong wind</string>
+    <string name="warn_heat">Extreme heat</string>
+    <string name="warn_frost">Severe frost</string>
+    <string name="warn_heavy_rain">Heavy rain</string>
+    <string name="warn_heavy_snow">Heavy snowfall</string>
+    <string name="warn_amount_rain">Up to <xliff:g id="v">%1$s</xliff:g> in 12 hours</string>
+    <string name="warn_amount_snow">Up to <xliff:g id="v">%1$d</xliff:g> cm in 12 hours</string>
+    <string name="warn_gusts">Gusts up to <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="warn_per_hour">Up to <xliff:g id="v">%1$s</xliff:g> per hour</string>
+    <string name="warn_up_to">Up to <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="warn_down_to">Down to <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="nowcast_rain_starts">Rain in <xliff:g id="m">%1$d</xliff:g> min</string>
+    <string name="nowcast_snow_starts">Snow in <xliff:g id="m">%1$d</xliff:g> min</string>
+    <string name="nowcast_rain_stops">Rain stops in <xliff:g id="m">%1$d</xliff:g> min</string>
+    <string name="nowcast_snow_stops">Snow stops in <xliff:g id="m">%1$d</xliff:g> min</string>
+    <string name="nowcast_rain_continues">Rain for the next hours</string>
+    <string name="nowcast_snow_continues">Snow for the next hours</string>
+    <string name="channel_alerts">Weather warnings</string>
+    <string name="channel_rain">Rain soon</string>
+    <string name="channel_current">Current temperature</string>
+    <string name="alert_official">Official warning</string>
+    <string name="alert_forecast">Based on the forecast</string>
+    <string name="fallback_used">Source unavailable, Open-Meteo used</string>
+    <string name="gusts_short">gusts <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="dew_point_short">dew point <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="uv_short">UV <xliff:g id="v">%1$d</xliff:g>, <xliff:g id="l">%2$s</xliff:g></string>
+    <string name="uv_max">max <xliff:g id="v">%1$d</xliff:g></string>
+    <string name="aqi_short">AQI <xliff:g id="v">%1$d</xliff:g>, <xliff:g id="l">%2$s</xliff:g></string>
+    <string name="widget_small_name">Weather 2×1</string>
+    <string name="widget_wide_name">Weather 4×1</string>
+    <string name="widget_small_description">Temperature and city</string>
+    <string name="widget_wide_description">Temperature, condition, min/max</string>
+    <string name="city_exists">This city is already added</string>
+    <string name="city_remove_hint">Tap to remove</string>
+    <string name="city_remove">Remove <xliff:g id="c">%1$s</xliff:g>?</string>
+    <string name="remove">Remove</string>
+    <string name="cat_cities">Cities</string>
+    <string name="pref_city_add">Add city</string>
+    <string name="pref_city_add_summary">Swipe the forecast to switch between cities</string>
+    <string name="cat_notifications">Notifications</string>
+    <string name="pref_notify_alerts">Weather warnings</string>
+    <string name="pref_notify_alerts_summary">Storms, heavy rain, heat, frost</string>
+    <string name="pref_notify_rain">Rain soon</string>
+    <string name="pref_notify_rain_summary">When rain or snow starts within 30 minutes</string>
+    <string name="pref_ongoing">Temperature in status bar</string>
+    <string name="pref_ongoing_summary">Permanent notification with the current weather</string>
+    <string name="pref_fallback">Fallback to Open-Meteo</string>
+    <string name="pref_fallback_summary">When the chosen source fails</string>
+    <string name="pref_pressure_unit">Pressure unit</string>
+    <string name="pref_lockscreen_astro">Sunrise, sunset and moon</string>
+    <string name="pref_lockscreen_astro_summary">Extra line under the weather on the lock screen</string>
+    <string name="pref_weather_bg">Weather background</string>
+    <string name="pref_weather_bg_summary">Forecast card colored by the weather</string>
+    <string-array name="uv_levels">
+        <item>low</item><item>moderate</item><item>high</item><item>very high</item><item>extreme</item>
+    </string-array>
+    <string-array name="aqi_levels">
+        <item>good</item><item>fair</item><item>moderate</item><item>poor</item><item>very poor</item><item>extremely poor</item>
+    </string-array>
+    <string-array name="pressure_unit_entries">
+        <item>hPa</item><item>mmHg</item><item>inHg</item>
     </string-array>
 </resources>

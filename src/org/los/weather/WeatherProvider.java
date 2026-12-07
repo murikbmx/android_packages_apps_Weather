@@ -24,7 +24,7 @@ import java.io.ByteArrayOutputStream;
 public class WeatherProvider extends ContentProvider {
     static final Uri URI = Uri.parse("content://org.los.weather.provider/current");
     private static final String[] COLUMNS = {"enabled", "show_city", "city", "temp",
-            "condition", "icon", "updated"};
+            "condition", "icon", "updated", "astro", "moon_icon"};
     private static final int ICON_PX = 192;
     private static final long STALE_MS = 12 * 3600 * 1000L;
 
@@ -55,16 +55,39 @@ public class WeatherProvider extends ContentProvider {
             boolean enabled = Prefs.bool(c, Prefs.LOCKSCREEN, true) && w != null
                     && System.currentTimeMillis() - w.updated < STALE_MS;
             if (!enabled) {
-                m.addRow(new Object[] {0, 0, null, null, null, null, 0L});
+                m.addRow(new Object[] {0, 0, null, null, null, null, 0L, null, null});
+                if (w == null || Prefs.bool(c, Prefs.LOCKSCREEN, true)) {
+                    WeatherRepository.updateIfStale(c);
+                }
                 return m;
             }
             Bitmap icon = Icons.render(c, w.symbol, ICON_PX, Prefs.iconShadow(c),
                     Prefs.dayNight(c));
             ByteArrayOutputStream png = new ByteArrayOutputStream();
             icon.compress(Bitmap.CompressFormat.PNG, 100, png);
+            // sunrise, sunset and the moon on an extra line
+            String astro = null;
+            byte[] moon = null;
+            if (Prefs.lockscreenAstro(c)) {
+                long now = System.currentTimeMillis();
+                StringBuilder a = new StringBuilder();
+                if (w.sunrise != 0) a.append("↑ ").append(Format.time(c, w.sunrise));
+                if (w.sunset != 0) {
+                    if (a.length() > 0) a.append("   ");
+                    a.append("↓ ").append(Format.time(c, w.sunset));
+                }
+                if (a.length() > 0) a.append("   ");
+                a.append(Format.percent(Astro.illumination(now) * 100));
+                astro = a.toString();
+                ByteArrayOutputStream mp = new ByteArrayOutputStream();
+                Icons.moon(ICON_PX / 2, Astro.phase(now), Prefs.iconShadow(c))
+                        .compress(Bitmap.CompressFormat.PNG, 100, mp);
+                moon = mp.toByteArray();
+            }
             m.addRow(new Object[] {1, Prefs.bool(c, Prefs.LOCKSCREEN_CITY, true) ? 1 : 0,
                     w.city.isEmpty() ? null : w.city, Format.tempWithUnit(c, w.temp), Icons.condition(c, w.symbol),
-                    png.toByteArray(), w.updated});
+                    png.toByteArray(), w.updated, astro, moon});
+            WeatherRepository.updateIfStale(c);
             return m;
         } finally {
             Binder.restoreCallingIdentity(token);

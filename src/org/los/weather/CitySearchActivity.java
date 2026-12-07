@@ -113,7 +113,19 @@ public class CitySearchActivity extends Activity {
         });
     }
 
+    static final String EXTRA_ADD = "add";
+
     private void pick(String[] r) {
+        if (getIntent().getBooleanExtra(EXTRA_ADD, false)) {
+            if (!Places.add(this, r[0], Double.parseDouble(r[2]), Double.parseDouble(r[3]))) {
+                android.widget.Toast.makeText(this, R.string.city_exists,
+                        android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            WeatherRepository.updateAsync(this);
+            finish();
+            return;
+        }
         Prefs.get(this).edit()
                 .putString(Prefs.CITY_LAT, r[2])
                 .putString(Prefs.CITY_LON, r[3])

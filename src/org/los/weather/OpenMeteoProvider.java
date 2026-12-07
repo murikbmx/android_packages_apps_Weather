@@ -89,7 +89,7 @@ final class OpenMeteoProvider {
         JSONArray hprec = hourly.getJSONArray("precipitation");
         JSONArray hday = hourly.getJSONArray("is_day");
         double precip24 = 0;
-        for (int i = 0; i < ht.length() && w.hours.size() < 24; i++) {
+        for (int i = 0; i < ht.length(); i++) {
             long t = ht.getLong(i) * 1000;
             if (t + 3600000L <= now) continue;
             WeatherData.Hour h = new WeatherData.Hour();
@@ -97,7 +97,8 @@ final class OpenMeteoProvider {
             h.temp = htemp.getDouble(i);
             h.symbol = symbol(hcode.optInt(i, 3), hday.optInt(i, 1) == 1);
             h.precip = hprec.optDouble(i, 0);
-            precip24 += h.precip;
+            h.code = hcode.optInt(i, -1);
+            if (t < now + 24 * 3600000L) precip24 += h.precip;
             w.hours.add(h);
         }
         w.precipNext = precip24;

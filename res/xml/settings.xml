@@ -46,6 +46,38 @@
             android:key="wifi_only"
             android:title="@string/pref_wifi_only"
             android:defaultValue="false" />
+        <SwitchPreference
+            android:key="fallback_source"
+            android:title="@string/pref_fallback"
+            android:summary="@string/pref_fallback_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="cat_cities"
+        android:title="@string/cat_cities">
+        <Preference
+            android:key="city_add"
+            android:title="@string/pref_city_add"
+            android:summary="@string/pref_city_add_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_notifications">
+        <SwitchPreference
+            android:key="notify_alerts"
+            android:title="@string/pref_notify_alerts"
+            android:summary="@string/pref_notify_alerts_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="notify_rain"
+            android:title="@string/pref_notify_rain"
+            android:summary="@string/pref_notify_rain_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="ongoing_notification"
+            android:title="@string/pref_ongoing"
+            android:summary="@string/pref_ongoing_summary"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/cat_display">
@@ -59,6 +91,12 @@
             android:entries="@array/wind_unit_entries"
             android:entryValues="@array/wind_unit_values"
             android:defaultValue="kmh"
+            android:summary="%s" />
+        <ListPreference
+            android:key="pressure_unit"
+            android:title="@string/pref_pressure_unit"
+            android:entries="@array/pressure_unit_entries"
+            android:entryValues="@array/pressure_unit_values"
             android:summary="%s" />
         <SwitchPreference
             android:key="show_feels_like"
@@ -121,9 +159,20 @@
             android:title="@string/pref_lockscreen_city"
             android:dependency="lockscreen_weather"
             android:defaultValue="true" />
+        <SwitchPreference
+            android:key="lockscreen_astro"
+            android:title="@string/pref_lockscreen_astro"
+            android:summary="@string/pref_lockscreen_astro_summary"
+            android:dependency="lockscreen_weather"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/cat_appearance">
+        <SwitchPreference
+            android:key="weather_background"
+            android:title="@string/pref_weather_bg"
+            android:summary="@string/pref_weather_bg_summary"
+            android:defaultValue="true" />
         <SwitchPreference
             android:key="dynamic_colors"
             android:title="@string/pref_dynamic_colors"
@@ -136,12 +185,9 @@
             android:entryValues="@array/text_color_values"
             android:defaultValue="FFFFFFFF"
             android:summary="%s" />
-        <ListPreference
-            android:key="bg_opacity_list"
+        <org.los.weather.SliderPreference
+            android:key="bg_opacity"
             android:title="@string/pref_background"
-            android:entries="@array/bg_opacity_entries"
-            android:entryValues="@array/bg_opacity_values"
-            android:defaultValue="0"
-            android:summary="%s" />
+            android:defaultValue="0" />
     </PreferenceCategory>
 </PreferenceScreen>

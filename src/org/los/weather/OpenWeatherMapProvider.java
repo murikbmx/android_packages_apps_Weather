@@ -88,6 +88,9 @@ final class OpenWeatherMapProvider {
             w.windDir = wind.optDouble("deg");
         }
         w.symbol = symbolOf(cur);
+        w.pressure = main.optDouble("pressure", Double.NaN);
+        w.visibility = cur.optDouble("visibility", Double.NaN);
+        if (wind != null) w.gust = wind.optDouble("gust", Double.NaN);
         JSONObject sys = cur.optJSONObject("sys");
         if (sys != null) {
             w.sunrise = sys.optLong("sunrise") * 1000;
@@ -110,13 +113,17 @@ final class OpenWeatherMapProvider {
             JSONObject rain = e.optJSONObject("rain"), snow = e.optJSONObject("snow");
             if (rain != null) precip += rain.optDouble("3h", 0);
             if (snow != null) precip += snow.optDouble("3h", 0);
-            if (t + 3 * 3600000L > now && w.hours.size() < 8) {
+            if (t + 3 * 3600000L > now) {
                 WeatherData.Hour h = new WeatherData.Hour();
                 h.time = t;
                 h.temp = temp;
+                h.step = 3;
                 h.symbol = symbolOf(e);
                 h.precip = precip;
-                precip24 += precip;
+                if (e.has("pop")) h.precipProb = e.optDouble("pop") * 100;
+                JSONObject wd = e.optJSONObject("wind");
+                if (wd != null) h.gust = wd.optDouble("gust", Double.NaN);
+                if (t < now + 24 * 3600000L) precip24 += precip;
                 w.hours.add(h);
             }
             if (date.equals(today)) {

@@ -25,7 +25,7 @@
     <string-array name="text_color_values" translatable="false">
         <item>FFFFFFFF</item><item>FFDDDDDD</item><item>FF202020</item>
     </string-array>
-    <string-array name="bg_opacity_values" translatable="false">
-        <item>0</item><item>25</item><item>50</item><item>75</item>
+    <string-array name="pressure_unit_values" translatable="false">
+        <item>hpa</item><item>mmhg</item><item>inhg</item>
     </string-array>
 </resources>

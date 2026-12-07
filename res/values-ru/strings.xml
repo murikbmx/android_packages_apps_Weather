@@ -149,7 +149,76 @@
     <string-array name="text_color_entries">
         <item>Белый</item><item>Светло-серый</item><item>Чёрный</item>
     </string-array>
-    <string-array name="bg_opacity_entries">
-        <item>Прозрачный</item><item>25%</item><item>50%</item><item>75%</item>
+    <string name="unit_hpa"><xliff:g id="v">%1$d</xliff:g> гПа</string>
+    <string name="unit_mmhg"><xliff:g id="v">%1$d</xliff:g> мм рт. ст.</string>
+    <string name="unit_inhg"><xliff:g id="v">%1$s</xliff:g> inHg</string>
+    <string name="unit_m"><xliff:g id="v">%1$d</xliff:g> м</string>
+    <string name="unit_mi"><xliff:g id="v">%1$s</xliff:g> ми</string>
+    <string name="warn_hail">Гроза с градом</string>
+    <string name="warn_thunder">Гроза</string>
+    <string name="warn_freezing_rain">Ледяной дождь</string>
+    <string name="warn_downpour">Ливень</string>
+    <string name="warn_storm">Шторм</string>
+    <string name="warn_wind">Сильный ветер</string>
+    <string name="warn_heat">Сильная жара</string>
+    <string name="warn_frost">Сильный мороз</string>
+    <string name="warn_heavy_rain">Сильный дождь</string>
+    <string name="warn_heavy_snow">Сильный снегопад</string>
+    <string name="warn_amount_rain">До <xliff:g id="v">%1$s</xliff:g> за 12 часов</string>
+    <string name="warn_amount_snow">До <xliff:g id="v">%1$d</xliff:g> см за 12 часов</string>
+    <string name="warn_gusts">Порывы до <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="warn_per_hour">До <xliff:g id="v">%1$s</xliff:g> в час</string>
+    <string name="warn_up_to">До <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="warn_down_to">До <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="nowcast_rain_starts">Дождь через <xliff:g id="m">%1$d</xliff:g> мин</string>
+    <string name="nowcast_snow_starts">Снег через <xliff:g id="m">%1$d</xliff:g> мин</string>
+    <string name="nowcast_rain_stops">Дождь закончится через <xliff:g id="m">%1$d</xliff:g> мин</string>
+    <string name="nowcast_snow_stops">Снег закончится через <xliff:g id="m">%1$d</xliff:g> мин</string>
+    <string name="nowcast_rain_continues">Дождь в ближайшие часы</string>
+    <string name="nowcast_snow_continues">Снег в ближайшие часы</string>
+    <string name="channel_alerts">Погодные предупреждения</string>
+    <string name="channel_rain">Скоро дождь</string>
+    <string name="channel_current">Текущая температура</string>
+    <string name="alert_official">Официальное предупреждение</string>
+    <string name="alert_forecast">По данным прогноза</string>
+    <string name="fallback_used">Источник недоступен, использован Open-Meteo</string>
+    <string name="gusts_short">порывы <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="dew_point_short">точка росы <xliff:g id="v">%1$s</xliff:g></string>
+    <string name="uv_short">УФ <xliff:g id="v">%1$d</xliff:g>, <xliff:g id="l">%2$s</xliff:g></string>
+    <string name="uv_max">макс. <xliff:g id="v">%1$d</xliff:g></string>
+    <string name="aqi_short">AQI <xliff:g id="v">%1$d</xliff:g>, <xliff:g id="l">%2$s</xliff:g></string>
+    <string name="widget_small_name">Погода 2×1</string>
+    <string name="widget_wide_name">Погода 4×1</string>
+    <string name="widget_small_description">Температура и город</string>
+    <string name="widget_wide_description">Температура, состояние, мин/макс</string>
+    <string name="city_exists">Этот город уже добавлен</string>
+    <string name="city_remove_hint">Нажмите, чтобы удалить</string>
+    <string name="city_remove">Удалить <xliff:g id="c">%1$s</xliff:g>?</string>
+    <string name="remove">Удалить</string>
+    <string name="cat_cities">Города</string>
+    <string name="pref_city_add">Добавить город</string>
+    <string name="pref_city_add_summary">Листайте прогноз, чтобы переключаться между городами</string>
+    <string name="cat_notifications">Уведомления</string>
+    <string name="pref_notify_alerts">Погодные предупреждения</string>
+    <string name="pref_notify_alerts_summary">Шторм, ливни, жара, мороз</string>
+    <string name="pref_notify_rain">Скоро дождь</string>
+    <string name="pref_notify_rain_summary">Когда дождь или снег начнётся в ближайшие 30 минут</string>
+    <string name="pref_ongoing">Температура в строке состояния</string>
+    <string name="pref_ongoing_summary">Постоянное уведомление с текущей погодой</string>
+    <string name="pref_fallback">Резервный Open-Meteo</string>
+    <string name="pref_fallback_summary">Если выбранный источник не отвечает</string>
+    <string name="pref_pressure_unit">Единицы давления</string>
+    <string name="pref_lockscreen_astro">Восход, закат и луна</string>
+    <string name="pref_lockscreen_astro_summary">Дополнительная строка под погодой на экране блокировки</string>
+    <string name="pref_weather_bg">Фон по погоде</string>
+    <string name="pref_weather_bg_summary">Цвет карточки прогноза зависит от погоды</string>
+    <string-array name="uv_levels">
+        <item>низкий</item><item>умеренный</item><item>высокий</item><item>очень высокий</item><item>экстремальный</item>
+    </string-array>
+    <string-array name="aqi_levels">
+        <item>хороший</item><item>удовлетворительный</item><item>умеренный</item><item>плохой</item><item>очень плохой</item><item>опасный</item>
+    </string-array>
+    <string-array name="pressure_unit_entries">
+        <item>гПа</item><item>мм рт. ст.</item><item>inHg</item>
     </string-array>
 </resources>

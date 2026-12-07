@@ -49,11 +49,64 @@ public class SettingsActivity extends Activity {
             super.onCreate(savedInstanceState);
             getPreferenceManager().setSharedPreferencesName(
                     getActivity().getPackageName() + "_preferences");
+            Prefs.bgOpacity(getActivity()); // moves the old list value first
             addPreferencesFromResource(R.xml.settings);
             findPreference(Prefs.CITY_PICK).setOnPreferenceClickListener(p -> {
                 startActivity(new Intent(getActivity(), CitySearchActivity.class));
                 return true;
             });
+            findPreference(Prefs.CITY_ADD).setOnPreferenceClickListener(p -> {
+                startActivity(new Intent(getActivity(), CitySearchActivity.class)
+                        .putExtra(CitySearchActivity.EXTRA_ADD, true));
+                return true;
+            });
+        }
+
+        /**
+         * Room under the last entry: the widget background slider must not sit in the
+         * bottom gesture area, where a drag becomes the home / recents gesture.
+         */
+        @Override
+        public void onViewCreated(android.view.View view, Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            android.view.View list = view.findViewById(android.R.id.list);
+            if (list != null) {
+                int pad = Math.round(75 * getResources().getDisplayMetrics().density);
+                list.setPadding(list.getPaddingLeft(), list.getPaddingTop(),
+                        list.getPaddingRight(), list.getPaddingBottom() + pad);
+                ((android.view.ViewGroup) list).setClipToPadding(false);
+            }
+        }
+
+        /** One entry per added city; tap to remove. */
+        private void bindCities() {
+            android.preference.PreferenceCategory cat =
+                    (android.preference.PreferenceCategory) findPreference("cat_cities");
+            for (int i = cat.getPreferenceCount() - 1; i >= 0; i--) {
+                Preference p = cat.getPreference(i);
+                if (!Prefs.CITY_ADD.equals(p.getKey())) cat.removePreference(p);
+            }
+            int order = 0;
+            for (Places.City c : Places.list(getActivity())) {
+                Preference p = new Preference(getActivity());
+                p.setTitle(c.name);
+                p.setSummary(R.string.city_remove_hint);
+                p.setOrder(order++);
+                p.setPersistent(false);
+                p.setOnPreferenceClickListener(x -> {
+                    new android.app.AlertDialog.Builder(getActivity())
+                            .setMessage(getString(R.string.city_remove, c.name))
+                            .setPositiveButton(R.string.remove, (d, w) -> {
+                                Places.remove(getActivity(), c.key());
+                                bindCities();
+                            })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                    return true;
+                });
+                cat.addPreference(p);
+            }
+            findPreference(Prefs.CITY_ADD).setOrder(order);
         }
 
         @Override
@@ -62,6 +115,7 @@ public class SettingsActivity extends Activity {
             getPreferenceManager().getSharedPreferences()
                     .registerOnSharedPreferenceChangeListener(this);
             refreshSummaries();
+            bindCities();
         }
 
         @Override
@@ -117,7 +171,24 @@ public class SettingsActivity extends Activity {
                     // fall through
                 case Prefs.INTERVAL:
                 case Prefs.WIFI_ONLY:
+                case Prefs.NOTIFY_RAIN:
                     WeatherRepository.schedule(a);
+                    break;
+                case Prefs.FALLBACK:
+                case Prefs.PRESSURE_UNIT:
+                case Prefs.WEATHER_BG:
+                    break;
+                default:
+                    break;
+            }
+            switch (key) {
+                case Prefs.NOTIFY_ALERTS:
+                case Prefs.NOTIFY_RAIN:
+                case Prefs.ONGOING:
+                    if (sp.getBoolean(key, false) && !Notifier.allowed(a)) {
+                        a.requestPermissions(new String[] {
+                                Manifest.permission.POST_NOTIFICATIONS}, 3);
+                    }
                     break;
                 default:
                     break;

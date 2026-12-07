@@ -14,8 +14,11 @@ public class UpdateJobService extends JobService {
     @Override
     public boolean onStartJob(JobParameters params) {
         mThread = new Thread(() -> {
-            boolean ok = WeatherRepository.update(getApplicationContext());
-            jobFinished(params, !ok && params.getJobId() != 1);
+            int id = params.getJobId();
+            boolean ok = id == WeatherRepository.JOB_NOWCAST
+                    ? WeatherRepository.updateNowcast(getApplicationContext())
+                    : WeatherRepository.update(getApplicationContext());
+            jobFinished(params, !ok && id == WeatherRepository.JOB_NOW);
         }, "WeatherUpdate");
         mThread.start();
         return true;

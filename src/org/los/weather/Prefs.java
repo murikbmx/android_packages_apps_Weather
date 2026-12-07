@@ -34,6 +34,15 @@ final class Prefs {
     static final String BG_OPACITY = "bg_opacity"; // percent
     static final String LOCKSCREEN = "lockscreen_weather";
     static final String LOCKSCREEN_CITY = "lockscreen_city";
+    static final String LOCKSCREEN_ASTRO = "lockscreen_astro";
+    static final String PRESSURE_UNIT = "pressure_unit"; // hpa | mmhg | inhg
+    static final String NOTIFY_ALERTS = "notify_alerts";
+    static final String NOTIFY_RAIN = "notify_rain";
+    static final String ONGOING = "ongoing_notification";
+    static final String WEATHER_BG = "weather_background";
+    static final String FALLBACK = "fallback_source";
+    static final String CITIES = "cities"; // JSON array of {name, lat, lon}
+    static final String CITY_ADD = "city_add";
 
     private Prefs() {}
 
@@ -80,5 +89,24 @@ final class Prefs {
     static int fontScale(Context c) { return Integer.parseInt(str(c, FONT_SCALE + "_list", "100")); }
     static boolean dynamicColors(Context c) { return bool(c, DYNAMIC_COLORS, true); }
     static int textColor(Context c) { return integer(c, TEXT_COLOR, 0xFFFFFFFF); }
-    static int bgOpacity(Context c) { return Integer.parseInt(str(c, BG_OPACITY + "_list", "0")); }
+    static String pressureUnit(Context c) {
+        String def = "ru".equals(java.util.Locale.getDefault().getLanguage()) ? "mmhg"
+                : "US".equals(java.util.Locale.getDefault().getCountry()) ? "inhg" : "hpa";
+        return str(c, PRESSURE_UNIT, def);
+    }
+    static boolean notifyAlerts(Context c) { return bool(c, NOTIFY_ALERTS, true); }
+    static boolean notifyRain(Context c) { return bool(c, NOTIFY_RAIN, true); }
+    static boolean ongoing(Context c) { return bool(c, ONGOING, false); }
+    static boolean weatherBackground(Context c) { return bool(c, WEATHER_BG, true); }
+    static boolean fallback(Context c) { return bool(c, FALLBACK, true); }
+    static boolean lockscreenAstro(Context c) { return bool(c, LOCKSCREEN_ASTRO, false); }
+    /** The old setting was a list of 0/25/50/75 */
+    static int bgOpacity(Context c) {
+        SharedPreferences p = get(c);
+        if (!p.contains(BG_OPACITY) && p.contains(BG_OPACITY + "_list")) {
+            int old = Integer.parseInt(p.getString(BG_OPACITY + "_list", "0"));
+            p.edit().putInt(BG_OPACITY, old).remove(BG_OPACITY + "_list").apply();
+        }
+        return p.getInt(BG_OPACITY, 0);
+    }
 }

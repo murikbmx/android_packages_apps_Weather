@@ -80,20 +80,33 @@ final class MetNoProvider {
                 w.windSpeed = inst.optDouble("wind_speed");
                 w.windDir = inst.optDouble("wind_from_direction");
                 w.humidity = inst.optDouble("relative_humidity");
+                w.gust = inst.optDouble("wind_speed_of_gust", Double.NaN);
+                w.pressure = inst.optDouble("air_pressure_at_sea_level", Double.NaN);
+                w.dewPoint = inst.optDouble("dew_point_temperature", Double.NaN);
+                w.uv = inst.optDouble("ultraviolet_index_clear_sky", Double.NaN);
                 String s = symbolOf(n1);
                 if (s == null) s = symbolOf(n6);
                 if (s == null) s = symbolOf(n12);
                 if (s != null) w.symbol = s;
             }
 
-            if (n1 != null && w.hours.size() < 24) {
+            // hourly while the source has 1 hour steps, then its 6 hour steps (for the days)
+            WeatherData.Hour last = w.hours.isEmpty() ? null : w.hours.get(w.hours.size() - 1);
+            if (n1 != null || (n6 != null && (last == null
+                    || t >= last.time + last.step * 3600000L))) {
+                JSONObject per = n1 != null ? n1 : n6;
                 WeatherData.Hour h = new WeatherData.Hour();
                 h.time = t;
                 h.temp = temp;
-                h.symbol = symbolOf(n1);
-                h.precip = n1.getJSONObject("details").optDouble("precipitation_amount", 0);
+                h.step = n1 != null ? 1 : 6;
+                h.symbol = symbolOf(per);
+                JSONObject det = per.optJSONObject("details");
+                h.precip = det == null ? 0 : det.optDouble("precipitation_amount", 0);
+                if (det != null && det.has("probability_of_precipitation")) {
+                    h.precipProb = det.optDouble("probability_of_precipitation");
+                }
                 w.hours.add(h);
-                precip24 += h.precip;
+                if (t < now + 24 * 3600000L) precip24 += h.precip;
             }
 
             if (date.equals(today)) {

@@ -5,11 +5,8 @@
 -->
 <resources>
     <style name="Theme.Weather.Popup" parent="@android:style/Theme.DeviceDefault.NoActionBar">
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.45</item>
-        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <!-- full screen; the background follows the weather (set in code) -->
+        <item name="android:windowBackground">@color/forecast_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

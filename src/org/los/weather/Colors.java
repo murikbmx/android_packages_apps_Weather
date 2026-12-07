@@ -39,6 +39,31 @@ final class Colors {
         return new Colors(t, blend(t, 0xFF000000, 0.15f), 0, 0);
     }
 
+    /**
+     * The forecast card by the weather: blue sky, grey clouds, dark rain, purple storms, cold
+     * snow, deep blue nights. Dark enough for white text.
+     */
+    static int[] weatherGradient(String symbol, boolean night) {
+        String b = Icons.base(symbol);
+        if (b.contains("thunder")) return new int[] {0xFF2E2448, 0xFF4A3B6B};
+        if (b.contains("snow") || b.contains("sleet")) {
+            return night ? new int[] {0xFF263447, 0xFF3F5470} : new int[] {0xFF4A6684, 0xFF7590AD};
+        }
+        if (b.contains("rain")) {
+            return night ? new int[] {0xFF1B2533, 0xFF2F3E52} : new int[] {0xFF2C3E55, 0xFF4A6079};
+        }
+        if (b.equals("fog")) return night ? new int[] {0xFF2A2F36, 0xFF444B54}
+                : new int[] {0xFF56606B, 0xFF7C858F};
+        if (b.equals("cloudy")) return night ? new int[] {0xFF1F2530, 0xFF363F4D}
+                : new int[] {0xFF465261, 0xFF687585};
+        if (b.equals("partlycloudy") || b.equals("fair")) {
+            return night ? new int[] {0xFF16203A, 0xFF2D3B5E} : new int[] {0xFF33689A, 0xFF5F8DB8};
+        }
+        // clear sky
+        return night ? new int[] {0xFF0F1833, 0xFF273661}
+                : new int[] {0xFF2766AD, 0xFF5296D6};
+    }
+
     static Colors card(Context c) {
         int card = blend(c.getColor(android.R.color.system_accent1_800),
                 c.getColor(android.R.color.system_neutral2_700), 0.55f);
