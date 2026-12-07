@@ -48,6 +48,14 @@ public class WeatherAnimView extends View {
     private static final float[] BEAMS = {-6f, 9f, 22f, 36f, 50f, 64f, 79f, 94f};
 
     private int mKind = -1;
+    /** Opacity of the last frame, and a quick fade out before the next scene. */
+    private float mAlpha;
+    private long mCutStart = -1;
+    private float mCutFrom;
+    private int mNextKind = -1;
+    private boolean mNextNight;
+    private float mNextIntensity = 1f;
+    private static final float CUT = 0.3f;
     private boolean mNight;
     private float mIntensity = 1f;
     private long mStart;
@@ -100,10 +108,42 @@ public class WeatherAnimView extends View {
 
     void play(int kind, boolean night, float intensity) {
         if (!ValueAnimator.areAnimatorsEnabled()) return;
+        if (mRunning && mAlpha > 0f) {
+            // another scene is on screen: let it fade away first, then start this one
+            mNextKind = kind;
+            mNextNight = night;
+            mNextIntensity = intensity;
+            cut();
+            return;
+        }
+        start(kind, night, intensity);
+    }
+
+    /** Fades the scene on screen out quickly, if any. */
+    void fadeOut() {
+        if (!mRunning || mAlpha <= 0f) {
+            stop();
+            return;
+        }
+        mNextKind = -1;
+        cut();
+    }
+
+    private void cut() {
+        if (mCutStart < 0) {
+            mCutStart = SystemClock.uptimeMillis();
+            mCutFrom = mAlpha;
+        }
+        postInvalidateOnAnimation();
+    }
+
+    private void start(int kind, boolean night, float intensity) {
         mKind = kind;
         mNight = night;
         mIntensity = intensity;
         mStart = -1; // the clock starts with the first drawn frame
+        mCutStart = -1;
+        mAlpha = 0f;
         mRunning = true;
         if (mW > 0) setup();
         setVisibility(VISIBLE);
@@ -112,6 +152,8 @@ public class WeatherAnimView extends View {
 
     void stop() {
         mRunning = false;
+        mCutStart = -1;
+        mAlpha = 0f;
         setVisibility(GONE);
     }
 
@@ -268,6 +310,19 @@ public class WeatherAnimView extends View {
         }
         float a = t < FADE_IN ? smooth(t / FADE_IN)
                 : t > FADE_IN + HOLD ? 1f - smooth((t - FADE_IN - HOLD) / FADE_OUT) : 1f;
+        if (mCutStart >= 0) {
+            float c = (now - mCutStart) / 1000f / CUT;
+            if (c >= 1f) {
+                if (mNextKind >= 0) {
+                    start(mNextKind, mNextNight, mNextIntensity);
+                } else {
+                    stop();
+                }
+                return;
+            }
+            a = Math.min(a, mCutFrom * (1f - smooth(c)));
+        }
+        mAlpha = a;
 
         switch (mKind) {
             case CLEAR:

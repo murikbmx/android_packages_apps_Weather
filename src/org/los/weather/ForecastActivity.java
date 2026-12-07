@@ -162,7 +162,10 @@ public class ForecastActivity extends Activity {
             return;
         }
         WeatherData w = current();
-        if (w == null || !Prefs.weatherAnimation(this)) return;
+        if (w == null || !Prefs.weatherAnimation(this)) {
+            v.fadeOut();
+            return;
+        }
         v.play(w.symbol, isNight(w));
     }
 
@@ -330,8 +333,10 @@ public class ForecastActivity extends Activity {
         mPage = page;
         mOpenDay = -1;
         mOpenAlerts.clear();
+        mSceneGradient = null;
         card.animate().translationX(dir * dp(40)).alpha(0).setDuration(120).withEndAction(() -> {
             bind();
+            playScene(null);
             findViewById(R.id.f_scroll).scrollTo(0, 0);
             card.setTranslationX(-dir * dp(40));
             card.animate().translationX(0).alpha(1).setDuration(160).start();
