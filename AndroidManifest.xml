@@ -23,9 +23,7 @@
         <activity
             android:name=".ForecastActivity"
             android:exported="true"
-            android:excludeFromRecents="true"
             android:launchMode="singleTask"
-            android:taskAffinity=".forecast"
             android:showWhenLocked="true"
             android:theme="@style/Theme.Weather.Popup">
             <intent-filter>
