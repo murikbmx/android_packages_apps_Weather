@@ -6,26 +6,32 @@
 package org.los.weather;
 
 import android.Manifest;
+import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.ColorStateList;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.GestureDetector;
+import android.view.HapticFeedbackConstants;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.animation.LinearInterpolator;
 import android.widget.Button;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -48,11 +54,20 @@ public class ForecastActivity extends Activity {
     private GestureDetector mSwipe;
     private boolean mSwipeBlocked;
 
+    // pull to refresh
+    private ImageView mPull;
+    private ObjectAnimator mPullSpin;
+    private int mTouchSlop;
+    private float mPullX, mPullY;
+    private boolean mPullCandidate, mPulling, mPullArmed, mPullRefreshing;
+    private final Runnable mPullTimeout = this::hidePull;
+
     private final BroadcastReceiver mUpdated = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             findViewById(R.id.f_refresh).animate().cancel();
             findViewById(R.id.f_refresh).setRotation(0);
+            if (mPullRefreshing) hidePull();
             bind();
         }
     };
@@ -76,6 +91,15 @@ public class ForecastActivity extends Activity {
         });
         findViewById(R.id.f_settings).setOnClickListener(v -> openSettings());
         findViewById(R.id.f_refresh).setOnClickListener(v -> refresh());
+
+        mTouchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        mPull = findViewById(R.id.f_pull);
+        GradientDrawable pullBg = new GradientDrawable();
+        pullBg.setShape(GradientDrawable.OVAL);
+        pullBg.setColor(0xFFFFFFFF);
+        mPull.setBackground(pullBg);
+        mPull.setImageTintList(ColorStateList.valueOf(0xFF2766AD));
+        mPull.setTranslationY(-dp(40));
 
         mSwipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override
@@ -173,6 +197,7 @@ public class ForecastActivity extends Activity {
             mSwipeBlocked = overHorizontalScroll(findViewById(R.id.card),
                     (int) ev.getRawX(), (int) ev.getRawY());
         }
+        if (handlePull(ev)) return true;
         if (pageCount() > 1 && mSwipe.onTouchEvent(ev)) {
             MotionEvent cancel = MotionEvent.obtain(ev);
             cancel.setAction(MotionEvent.ACTION_CANCEL);
@@ -181,6 +206,103 @@ public class ForecastActivity extends Activity {
             return true;
         }
         return super.dispatchTouchEvent(ev);
+    }
+
+    /** Where the pull indicator rests while refreshing: below the status bar. */
+    private float pullRest() {
+        WindowInsets in = mPull.getRootWindowInsets();
+        int top = in != null ? in.getInsets(WindowInsets.Type.statusBars()).top : 0;
+        return top + dp(16);
+    }
+
+    /** Pull down at the top of the forecast to refresh it. */
+    private boolean handlePull(MotionEvent ev) {
+        switch (ev.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                mPullCandidate = !mPullRefreshing
+                        && !((ScrollView) findViewById(R.id.f_scroll)).canScrollVertically(-1);
+                mPulling = false;
+                mPullArmed = false;
+                mPullX = ev.getRawX();
+                mPullY = ev.getRawY();
+                return false;
+            case MotionEvent.ACTION_MOVE:
+                if (!mPullCandidate) return false;
+                if (!mPulling) {
+                    float dx = ev.getRawX() - mPullX, dy = ev.getRawY() - mPullY;
+                    if (dy > mTouchSlop && dy > Math.abs(dx) * 1.5f) {
+                        mPulling = true;
+                        mPullY = ev.getRawY();
+                        mPull.animate().cancel();
+                        MotionEvent cancel = MotionEvent.obtain(ev);
+                        cancel.setAction(MotionEvent.ACTION_CANCEL);
+                        super.dispatchTouchEvent(cancel);
+                        cancel.recycle();
+                    } else if (Math.abs(dx) > mTouchSlop || dy < -mTouchSlop) {
+                        mPullCandidate = false;
+                    }
+                    return mPulling;
+                }
+                setPull(Math.max(0f, ev.getRawY() - mPullY) * 0.5f);
+                return true;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                if (!mPulling) return false;
+                mPulling = false;
+                mPullCandidate = false;
+                if (mPullArmed && ev.getActionMasked() == MotionEvent.ACTION_UP) {
+                    startPullRefresh();
+                } else {
+                    hidePull();
+                }
+                return true;
+            default:
+                return mPulling;
+        }
+    }
+
+    /** Follows the finger: d is how far the indicator came down, in px. */
+    private void setPull(float d) {
+        float size = mPull.getHeight();
+        float target = pullRest() + size;
+        float max = target + dp(40);
+        // eases into the max, never stops dead
+        float p = d < target ? d
+                : target + (max - target) * (1f - (float) Math.exp(-(d - target) / dp(60)));
+        mPull.setTranslationY(p - size);
+        float f = Math.min(1f, p / target);
+        mPull.setAlpha(f);
+        mPull.setScaleX(0.6f + 0.4f * f);
+        mPull.setScaleY(0.6f + 0.4f * f);
+        mPull.setRotation(p * 1.2f);
+        boolean armed = p >= target;
+        if (armed != mPullArmed) {
+            mPullArmed = armed;
+            if (armed) mPull.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+        }
+    }
+
+    private void startPullRefresh() {
+        mPullRefreshing = true;
+        mPull.animate().translationY(pullRest()).alpha(1f).scaleX(1f).scaleY(1f)
+                .setDuration(180).start();
+        mPullSpin = ObjectAnimator.ofFloat(mPull, View.ROTATION,
+                mPull.getRotation(), mPull.getRotation() + 360f * 30);
+        mPullSpin.setDuration(1000L * 30);
+        mPullSpin.setInterpolator(new LinearInterpolator());
+        mPullSpin.start();
+        mPull.removeCallbacks(mPullTimeout);
+        mPull.postDelayed(mPullTimeout, 20000);
+        WeatherRepository.updateAsync(this);
+    }
+
+    private void hidePull() {
+        mPullRefreshing = false;
+        mPullArmed = false;
+        mPull.removeCallbacks(mPullTimeout);
+        if (mPullSpin != null) mPullSpin.cancel();
+        mPull.animate().translationY(-mPull.getHeight()).alpha(0f).scaleX(0.6f).scaleY(0.6f)
+                .setDuration(250).start();
     }
 
     private static boolean overHorizontalScroll(View v, int x, int y) {

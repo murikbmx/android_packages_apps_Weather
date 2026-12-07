@@ -253,4 +253,16 @@
     </LinearLayout>
     </FrameLayout>
     </ScrollView>
+
+    <!-- pull to refresh: comes down from the top while the forecast is pulled -->
+    <ImageView
+        android:id="@+id/f_pull"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|center_horizontal"
+        android:padding="9dp"
+        android:elevation="4dp"
+        android:alpha="0"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_refresh" />
 </FrameLayout>
