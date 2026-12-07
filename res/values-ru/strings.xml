@@ -127,6 +127,7 @@
     <string name="pref_dynamic_colors">Использовать динамические цвета</string>
     <string name="pref_dynamic_colors_summary">Цвета будут изменяться в зависимости от обоев</string>
     <string name="pref_text_color">Цвет текста</string>
+    <string name="text_color_dynamic_on">Отключите динамические цвета, чтобы выбрать цвет текста</string>
     <string name="pref_background">Фон виджета</string>
 
     <string-array name="provider_entries">
@@ -147,7 +148,20 @@
         <item>км/ч</item><item>м/с</item><item>миль/ч</item>
     </string-array>
     <string-array name="text_color_entries">
-        <item>Белый</item><item>Светло-серый</item><item>Чёрный</item>
+        <item>Белый</item>
+        <item>Светло-серый</item>
+        <item>Серый</item>
+        <item>Чёрный</item>
+        <item>Красный</item>
+        <item>Оранжевый</item>
+        <item>Жёлтый</item>
+        <item>Салатовый</item>
+        <item>Зелёный</item>
+        <item>Бирюзовый</item>
+        <item>Голубой</item>
+        <item>Фиолетовый</item>
+        <item>Розовый</item>
+        <item>Бежевый</item>
     </string-array>
     <string name="unit_hpa"><xliff:g id="v">%1$d</xliff:g> гПа</string>
     <string name="unit_mmhg"><xliff:g id="v">%1$d</xliff:g> мм рт. ст.</string>
@@ -210,6 +224,8 @@
     <string name="pref_pressure_unit">Единицы давления</string>
     <string name="pref_lockscreen_astro">Восход, закат и луна</string>
     <string name="pref_lockscreen_astro_summary">Дополнительная строка под погодой на экране блокировки</string>
+    <string name="pref_weather_anim">Анимация погоды</string>
+    <string name="pref_weather_anim_summary">Короткая сцена с погодой при открытии прогноза</string>
     <string name="pref_weather_bg">Фон по погоде</string>
     <string name="pref_weather_bg_summary">Цвет карточки прогноза зависит от погоды</string>
     <string-array name="uv_levels">

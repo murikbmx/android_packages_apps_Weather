@@ -174,11 +174,16 @@
             android:summary="@string/pref_weather_bg_summary"
             android:defaultValue="true" />
         <SwitchPreference
+            android:key="weather_animation"
+            android:title="@string/pref_weather_anim"
+            android:summary="@string/pref_weather_anim_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
             android:key="dynamic_colors"
             android:title="@string/pref_dynamic_colors"
             android:summary="@string/pref_dynamic_colors_summary"
             android:defaultValue="true" />
-        <ListPreference
+        <org.los.weather.TextColorPreference
             android:key="text_color_list"
             android:title="@string/pref_text_color"
             android:entries="@array/text_color_entries"

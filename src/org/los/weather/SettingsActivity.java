@@ -131,8 +131,6 @@ public class SettingsActivity extends Activity {
             city.setEnabled(manual);
             String name = Prefs.str(getActivity(), Prefs.CITY_NAME, null);
             city.setSummary(name != null ? name : getString(R.string.city_not_set));
-            findPreference(Prefs.TEXT_COLOR + "_list").setEnabled(
-                    !Prefs.dynamicColors(getActivity()));
             String provider = Prefs.provider(getActivity());
             for (String id : new String[] {WeatherApiProvider.ID, OpenWeatherMapProvider.ID}) {
                 Preference key = findPreference(Prefs.apiKeyPref(id));

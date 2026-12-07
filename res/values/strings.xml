@@ -127,6 +127,7 @@
     <string name="pref_dynamic_colors">Dynamic colors</string>
     <string name="pref_dynamic_colors_summary">Colors follow the wallpaper</string>
     <string name="pref_text_color">Text color</string>
+    <string name="text_color_dynamic_on">Turn off dynamic colors to choose a text color</string>
     <string name="pref_background">Widget background</string>
 
     <string-array name="provider_entries">
@@ -147,7 +148,20 @@
         <item>km/h</item><item>m/s</item><item>mph</item>
     </string-array>
     <string-array name="text_color_entries">
-        <item>White</item><item>Light gray</item><item>Black</item>
+        <item>White</item>
+        <item>Light gray</item>
+        <item>Gray</item>
+        <item>Black</item>
+        <item>Red</item>
+        <item>Orange</item>
+        <item>Yellow</item>
+        <item>Lime</item>
+        <item>Green</item>
+        <item>Turquoise</item>
+        <item>Blue</item>
+        <item>Purple</item>
+        <item>Pink</item>
+        <item>Beige</item>
     </string-array>
     <string name="unit_hpa"><xliff:g id="v">%1$d</xliff:g> hPa</string>
     <string name="unit_mmhg"><xliff:g id="v">%1$d</xliff:g> mmHg</string>
@@ -210,6 +224,8 @@
     <string name="pref_pressure_unit">Pressure unit</string>
     <string name="pref_lockscreen_astro">Sunrise, sunset and moon</string>
     <string name="pref_lockscreen_astro_summary">Extra line under the weather on the lock screen</string>
+    <string name="pref_weather_anim">Weather animation</string>
+    <string name="pref_weather_anim_summary">A short weather scene when the forecast opens</string>
     <string name="pref_weather_bg">Weather background</string>
     <string name="pref_weather_bg_summary">Forecast card colored by the weather</string>
     <string-array name="uv_levels">

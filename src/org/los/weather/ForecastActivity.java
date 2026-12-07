@@ -105,6 +105,47 @@ public class ForecastActivity extends Activity {
             refresh();
         }
         bind();
+        playScene(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        playScene(intent);
+    }
+
+    /**
+     * The weather scene when the forecast opens. The "scene" extra (clear, partly, cloudy, rain,
+     * thunder, snow, sleet, fog) with "night" and "intensity" plays one on demand.
+     */
+    /** The background of a scene played on demand, until the activity is recreated. */
+    private int[] mSceneGradient;
+
+    private void playScene(Intent intent) {
+        WeatherAnimView v = findViewById(R.id.f_anim);
+        String demo = intent != null ? intent.getStringExtra("scene") : null;
+        if (demo != null) {
+            int kind = java.util.Arrays.asList(WeatherAnimView.NAMES).indexOf(demo);
+            if (kind >= 0) {
+                boolean night = intent.getBooleanExtra("night", false);
+                String[] symbols = {"clearsky", "partlycloudy", "cloudy", "rain",
+                        "rainandthunder", "snow", "sleet", "fog"};
+                mSceneGradient = Colors.weatherGradient(symbols[kind], night);
+                bindCard(current());
+                v.play(kind, night, intent.getFloatExtra("intensity", 1f));
+            }
+            return;
+        }
+        WeatherData w = current();
+        if (w == null || !Prefs.weatherAnimation(this)) return;
+        v.play(w.symbol, isNight(w));
+    }
+
+    private static boolean isNight(WeatherData w) {
+        long now = System.currentTimeMillis();
+        return Icons.night(w.symbol)
+                || (w.sunrise != 0 && w.sunset != 0 && (now < w.sunrise || now > w.sunset));
     }
 
     @Override
@@ -273,10 +314,10 @@ public class ForecastActivity extends Activity {
     /** The whole window, behind the status and navigation bars too. */
     private void bindCard(WeatherData w) {
         GradientDrawable bg;
-        if (w != null && Prefs.weatherBackground(this)) {
-            boolean night = Icons.night(w.symbol) || (w.sunrise != 0 && w.sunset != 0
-                    && (System.currentTimeMillis() < w.sunrise
-                    || System.currentTimeMillis() > w.sunset));
+        if (mSceneGradient != null) {
+            bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, mSceneGradient);
+        } else if (w != null && Prefs.weatherBackground(this)) {
+            boolean night = isNight(w);
             int[] g = mMoon ? new int[] {0xFF0F1833, 0xFF273661}
                     : Colors.weatherGradient(w.symbol, night);
             bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, g);

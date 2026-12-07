@@ -40,6 +40,7 @@ final class Prefs {
     static final String NOTIFY_RAIN = "notify_rain";
     static final String ONGOING = "ongoing_notification";
     static final String WEATHER_BG = "weather_background";
+    static final String WEATHER_ANIM = "weather_animation";
     static final String FALLBACK = "fallback_source";
     static final String CITIES = "cities"; // JSON array of {name, lat, lon}
     static final String CITY_ADD = "city_add";
@@ -98,6 +99,7 @@ final class Prefs {
     static boolean notifyRain(Context c) { return bool(c, NOTIFY_RAIN, true); }
     static boolean ongoing(Context c) { return bool(c, ONGOING, false); }
     static boolean weatherBackground(Context c) { return bool(c, WEATHER_BG, true); }
+    static boolean weatherAnimation(Context c) { return bool(c, WEATHER_ANIM, true); }
     static boolean fallback(Context c) { return bool(c, FALLBACK, true); }
     static boolean lockscreenAstro(Context c) { return bool(c, LOCKSCREEN_ASTRO, false); }
     /** The old setting was a list of 0/25/50/75 */

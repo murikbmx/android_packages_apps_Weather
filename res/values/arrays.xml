@@ -23,7 +23,20 @@
         <item>80</item><item>90</item><item>100</item><item>110</item><item>120</item>
     </string-array>
     <string-array name="text_color_values" translatable="false">
-        <item>FFFFFFFF</item><item>FFDDDDDD</item><item>FF202020</item>
+        <item>FFFFFFFF</item>
+        <item>FFDDDDDD</item>
+        <item>FF9E9E9E</item>
+        <item>FF202020</item>
+        <item>FFFF6B6B</item>
+        <item>FFFFA94D</item>
+        <item>FFFFE066</item>
+        <item>FFC0EB75</item>
+        <item>FF69DB7C</item>
+        <item>FF66D9E8</item>
+        <item>FF74C0FC</item>
+        <item>FFB197FC</item>
+        <item>FFF783AC</item>
+        <item>FFD2A679</item>
     </string-array>
     <string-array name="pressure_unit_values" translatable="false">
         <item>hpa</item><item>mmhg</item><item>inhg</item>

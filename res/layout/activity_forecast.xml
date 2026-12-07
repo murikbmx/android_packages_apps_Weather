@@ -8,6 +8,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <org.los.weather.WeatherAnimView
+        android:id="@+id/f_anim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
     <ScrollView
         android:id="@+id/f_scroll"
         android:layout_width="match_parent"
